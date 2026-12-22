@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>File Integrity Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span>File Integrity Monitoring System</span>
+            </div>
+
+            <nav aria-label="Main navigation">
+
+                <a href="#overview" class="nav-link active">Overview</a>
+
+                <a href="#security-events" class="nav-link"> Security Events </a>
+
+                <a href="#system-status" class="nav-link"> System Status </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                File Integrity Monitoring System
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>SECURITY DASHBOARD</h1>
+                    <p>File Integrity Monitoring & Event Analysis</p>
+                </div>
+
+                <div class="system-indicator">
+                    <span id="status-dot" class="status-dot"></span>
+                    <span id="system-status-text">Connecting... </span>
+                </div>
+
+            </header>
+
+
+            <!-- Overview -->
+
+            <section id="overview">
+
+                <div class="section-heading">
+                    <h2>SECURITY OVERVIEW</h2>
+                    <p>Summary of Recorded File Integrity Events</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-label"> Total Events </div>
+                        <div class="stat-value" id="total-events"> 0 </div>
+
+                    </article>
+
+
+                    <article class="stat-card critical">
+
+                        <div class="stat-label"> Critical Alerts </div>
+                        <div class="stat-value" id="critical-events"> 0 </div>
+
+                    </article>
+
+
+                    <article class="stat-card warning">
+
+                        <div class="stat-label"> Warnings </div>
+                        <div class="stat-value" id="warning-events"> 0 </div>
+
+                    </article>
+
+
+                    <article class="stat-card information">
+
+                        <div class="stat-label"> Informational Events </div>
+                        <div class="stat-value" id="information-events"> 0 </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- File Activity -->
+
+            <section class="activity-section">
+
+                <div class="section-heading">
+                    <h2>FILE ACTIVITY</h2>
+                    <p>Changes Detected in Monitored Files</p>
+                </div>
+
+                <div class="stats-grid activity-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-label"> Modified Files </div>
+                        <div class="stat-value" id="modified-files"> 0 </div>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-label"> New Files </div>
+                        <div class="stat-value" id="new-files"> 0 </div>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-label"> Deleted Files </div>
+                        <div class="stat-value" id="deleted-files"> 0 </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- Security Events -->
+
+            <section id="security-events" class="events-section">
+
+                <div class="section-heading">
+                    <h2>SECURITY EVENTS</h2>
+                    <p> Review & Filter Detected Integrity Events </p>
+                </div>
+
+
+                <div class="events-panel">
+
+                    <div class="table-controls">
+
+                        <input type="search" id="search-input" placeholder="Search security events..." aria-label="Search security events">
+                        <select id="severity-filter" aria-label="Filter by severity">
+                            <option value="All"> All Severities </option>
+                            <option value="Critical"> Critical </option>
+                            <option value="Warning"> Warning </option>
+                            <option value="Information"> Information </option>
+                        </select>
+
+                        <button id="refresh-button" type="button"> Refresh </button>
+                        <button id="export-csv-button" type="button"> Export CSV Report </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Event Type</th>
+                                    <th>File Path</th>
+                                    <th>Severity</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="events-table">
+
+                                <tr>
+                                    <td colspan="5"> Loading security events...</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- System Status -->
+
+            <section id="system-status" class="status-section">
+
+                <div class="section-heading">
+                    <h2>System Status</h2>
+                </div>
+
+                <div class="status-panel">
+
+                    <p>
+                        <strong>Dashboard API:</strong>
+                        <span id="api-status"> Checking...</span>
+                    </p>
+
+                    <p>
+                        <strong>Event Log:</strong>
+                        <span id="log-status"> Checking... </span>
+                    </p>
+
+                    <p>
+                        <strong>Last Updated:</strong>
+                        <span id="last-updated"> Never </span>
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+</body>
+</html>
