@@ -1,0 +1,121 @@
+{
+    "System": {
+        "Name": "File Integrity Monitoring System",
+        "Version": "1.0.0",
+        "Environment": "Development"
+    },
+
+    "Monitoring": {
+        "MonitoredPaths": [
+            ".\\Files"
+        ],
+
+        "Extensions": [
+            ".exe",
+            ".dll",
+            ".sys",
+            ".ps1",
+            ".bat",
+            ".cmd",
+            ".js",
+            ".vbs",
+            ".json",
+            ".xml",
+            ".config",
+            ".txt"
+        ],
+
+        "IncludeSubdirectories": true,
+        "EnableRealTimeMonitoring": true,
+        "EnableScheduledScans": true,
+        "ScanIntervalSeconds": 200
+    },
+
+    "Hashing": {
+        "PrimaryAlgorithm": "SHA256",
+        "SecondaryAlgorithm": "SHA512",
+        "StoreBothHashes": true
+    },
+
+    "Baseline": {
+        "BaselineFile": ".\\database\\Baseline.json",
+        "EnableVersioning": true,
+        "ProtectionEnabled": true,
+        "EncryptionEnabled": true
+    },
+
+    "Database": {
+        "Enabled": true,
+        "DatabaseFile": ".\\database\\fim.db"
+    },
+
+    "Security": {
+        "DetectCreation": true,
+        "DetectDeletion": true,
+        "DetectModification": true,
+        "DetectRenaming": true,
+        "DetectMoveOperations": true,
+        "DetectPermissionChanges": true,
+        "DetectConfigurationTampering": true
+    },
+
+    "Whitelist": {
+        "Enabled": true,
+        "IgnoredExtensions": [
+            ".tmp",
+            ".log",
+            ".cache"
+        ],
+        "IgnoredDirectories": [
+            ".\\logs",
+            ".\\reports"
+        ],
+        "IgnoredFiles": []
+    },
+
+    "Logging": {
+        "AuditLogFile": ".\\logs\\audit.log",
+        "EnableAuditLogs": true
+    },
+
+    "Alerts": {
+        "EnableAlerts": true,
+        "EnableEmailNotifications": false,
+        "EnableCriticalEmailOnly": true,
+        "ThrottleMinutes": 15,
+        "CriticalEvents": [
+            "FileDeleted",
+            "PermissionChanged",
+            "BaselineTampered",
+            "ConfigurationTampered"
+        ],
+        "Email": {
+            "SmtpServer": "smtp.example.com",
+            "SmtpPort": 587,
+            "UseSSL": true,
+            "FromAddress": "sender@example.com",
+            "ToAddress": "recipient@example.com"
+        }
+    },
+
+    "Reporting": {
+        "ReportsDirectory": ".\\reports",
+        "GenerateDailyReports": false,
+        "GenerateWeeklyReports": false,
+        "GenerateMonthlyReports": false,
+        "ExportFormats": [
+            "CSV"
+        ]
+    },
+
+    "Dashboard": {
+        "Enabled": true,
+        "Host": "127.0.0.1",
+        "Port": 5000
+    },
+
+    "Certificates": {
+        "CertificatePath": ".\\certificates\\baseline.pfx",
+        "PublicCertificatePath": ".\\certificates\\baseline.cer"
+    }
+}
